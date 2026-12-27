@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>[F] Jail×Breaks — Vault</title>
+  <style>
+    :root {
+      --bg-deep: #040b14;
+      --bg-surface: #071322;
+      --bg-card: #0a192c;
+      --bg-card-hover: #0e223b;
+      --border: #132d4a;
+      --border-bright: #1e4673;
+      --cyan: #22d3ee;
+      --cyan-glow: rgba(34, 211, 238, 0.18);
+      --orange: #fb923c;
+      --orange-glow: rgba(251, 146, 60, 0.2);
+      --text-main: #f0f9ff;
+      --text-muted: #7dd3fc;
+      --text-dim: #64748b;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-deep);
+      background-image:
+        radial-gradient(circle at 50% 0%, rgba(14, 116, 144, 0.22) 0%, transparent 55%),
+        linear-gradient(rgba(34, 211, 238, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(34, 211, 238, 0.03) 1px, transparent 1px);
+      background-size: 100% 100%, 32px 32px, 32px 32px;
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* --- TOP NAVBAR --- */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(4, 11, 20, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0.9rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 1.05rem;
+      letter-spacing: 0.04em;
+    }
+
+    .brand-fish {
+      width: 32px;
+      height: 32px;
+      border-radius: 6px;
+      background: linear-gradient(135deg, #0ea5e9, #0369a1);
+      border: 1px solid var(--cyan);
+      display: grid;
+      place-items: center;
+      box-shadow: 0 0 12px var(--cyan-glow);
+      font-size: 1.05rem;
+    }
+
+    .brand span.tag {
+      color: var(--orange);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.75rem;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      letter-spacing: 0.08em;
+      color: #94a3b8;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--cyan);
+    }
+
+    .btn-nav-login {
+      background: var(--bg-card);
+      border: 1px solid var(--border-bright);
+      color: var(--text-main);
+      padding: 0.5rem 1rem;
+      border-radius: 4px;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: 0.2s;
+    }
+
+    .btn-nav-login:hover {
+      border-color: var(--cyan);
+      box-shadow: 0 0 14px var(--cyan-glow);
+    }
+
+    /* --- MAIN LAYOUT --- */
+    main {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 3rem 1.5rem 5rem;
+    }
+
+    /* --- HERO SECTION --- */
+    .hero {
+      display: grid;
+      grid-template-columns: 1.35fr 0.95fr;
+      gap: 2.5rem;
+      align-items: center;
+      padding-bottom: 3.5rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--cyan);
+      background: rgba(34, 211, 238, 0.08);
+      border: 1px solid rgba(34, 211, 238, 0.25);
+      padding: 0.3rem 0.7rem;
+      border-radius: 4px;
+      margin-bottom: 1.25rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.4rem, 5vw, 3.8rem);
+      font-weight: 800;
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+      text-transform: uppercase;
+      margin-bottom: 1.1rem;
+    }
+
+    .hero h1 .accent {
+      background: linear-gradient(90deg, var(--cyan), var(--orange));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+      color: #94a3b8;
+      font-size: 1.05rem;
+      max-width: 500px;
+      margin-bottom: 2.25rem;
+    }
+
+    .stats-row {
+      display: flex;
+      gap: 2.5rem;
+      flex-wrap: wrap;
+    }
+
+    .stat-item .num {
+      font-size: 1.85rem;
+      font-weight: 800;
+      color: var(--text-main);
+      line-height: 1.1;
+    }
+
+    .stat-item .label {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      color: var(--text-dim);
+      margin-top: 0.25rem;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .dot-live {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #22c55e;
+      box-shadow: 0 0 8px #22c55e;
+    }
+
+    /* --- VERIFICATION CARD --- */
+    .verify-box {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-bright);
+      border-radius: 8px;
+      padding: 1.75rem;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(34, 211, 238, 0.15);
+    }
+
+    .verify-header {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      letter-spacing: 0.1em;
+      color: var(--orange);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .steps-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .steps-list li {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      font-size: 0.92rem;
+      color: #cbd5e1;
+      padding-bottom: 0.85rem;
+      border-bottom: 1px solid rgba(19, 45, 74, 0.7);
+    }
+
+    .steps-list li:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .step-num {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: rgba(34, 211, 238, 0.12);
+      border: 1px solid var(--cyan);
+      color: var(--cyan);
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 700;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .btn-primary {
+      width: 100%;
+      padding: 0.85rem;
+      background: linear-gradient(90deg, #0284c7, #0ea5e9);
+      border: 1px solid var(--cyan);
+      border-radius: 4px;
+      color: #fff;
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 0.82rem;
+      letter-spacing: 0.08em;
+      cursor: pointer;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.65rem;
+      transition: 0.2s;
+    }
+
+    .btn-primary:hover {
+      filter: brightness(1.12);
+      box-shadow: 0 0 18px var(--cyan-glow);
+    }
+
+    .btn-secondary {
+      width: 100%;
+      padding: 0.8rem;
+      background: var(--bg-card);
+      border: 1px solid var(--border-bright);
+      border-radius: 4px;
+      color: var(--text-main);
+      font-family: var(--font-mono);
+      font-weight: 600;
+      font-size: 0.82rem;
+      letter-spacing: 0.08em;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--orange);
+      color: var(--orange);
+    }
+
+    /* --- STATUS BANNER (FOR LEVEL CHECK) --- */
+    #status-panel {
+      display: none;
+      margin-top: 1rem;
+      padding: 0.9rem 1rem;
+      border-radius: 6px;
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+    }
+
+    #status-panel.locked {
+      display: block;
+      background: rgba(251, 146, 60, 0.12);
+      border: 1px solid var(--orange);
+      color: #fed7aa;
+    }
+
+    #status-panel.unlocked {
+      display: block;
+      background: rgba(34, 211, 238, 0.12);
+      border: 1px solid var(--cyan);
+      color: #cffafe;
+    }
+
+    /* --- CATALOG SECTION --- */
+    .catalog-section {
+      padding: 3rem 0;
+    }
+
+    .catalog-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .catalog-header h2 {
+      font-size: 1.35rem;
+      font-weight: 700;
+    }
+
+    .filter-tabs {
+      display: flex;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 0.2rem;
+    }
+
+    .filter-btn {
+      background: transparent;
+      border: none;
+      color: #94a3b8;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      padding: 0.45rem 0.9rem;
+      border-radius: 3px;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+
+    .filter-btn.active {
+      background: var(--bg-card-hover);
+      color: var(--cyan);
+      border: 1px solid var(--border-bright);
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 1rem;
+    }
+
+    .vault-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 155px;
+      position: relative;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .vault-card:hover {
+      background: var(--bg-card-hover);
+      border-color: var(--cyan);
+      transform: translateY(-2px);
+    }
+
+    .vault-card.locked-card {
+      opacity: 0.85;
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 1.5rem;
+    }
+
+    .card-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 6px;
+      background: rgba(34, 211, 238, 0.08);
+      border: 1px solid var(--border-bright);
+      display: grid;
+      place-items: center;
+      font-family: var(--font-mono);
+      font-weight: 700;
+      color: var(--cyan);
+    }
+
+    .card-pill {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      padding: 0.22rem 0.5rem;
+      border-radius: 3px;
+      background: rgba(34, 211, 238, 0.1);
+      border: 1px solid rgba(34, 211, 238, 0.3);
+      color: var(--cyan);
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .card-pill.unlocked-pill {
+      background: rgba(34, 197, 94, 0.15);
+      border-color: #22c55e;
+      color: #86efac;
+    }
+
+    .card-title {
+      font-weight: 700;
+      font-size: 1.05rem;
+      margin-bottom: 0.2rem;
+    }
+
+    .card-sub {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--text-dim);
+      letter-spacing: 0.06em;
+    }
+
+    .card-action {
+      margin-top: 0.85rem;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--orange);
+    }
+
+    .vault-card:not(.locked-card) .card-action {
+      color: var(--cyan);
+    }
+
+    /* --- FAQ SECTION --- */
+    .faq-section {
+      margin-top: 2.5rem;
+      padding-top: 3rem;
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: 1fr 1.5fr;
+      gap: 2.5rem;
+    }
+
+    .faq-left h2 {
+      font-size: 2.1rem;
+      font-weight: 800;
+      line-height: 1.1;
+      text-transform: uppercase;
+    }
+
+    .faq-item {
+      border-bottom: 1px solid var(--border);
+      padding: 1.1rem 0;
+    }
+
+    .faq-q {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.98rem;
+    }
+
+    .faq-q span.num {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--cyan);
+      margin-right: 0.85rem;
+    }
+
+    .faq-a {
+      display: none;
+      margin-top: 0.75rem;
+      padding-left: 2rem;
+      color: #94a3b8;
+      font-size: 0.9rem;
+    }
+
+    .faq-item.open .faq-a {
+      display: block;
+    }
+
+    @media (max-width: 850px) {
+      .hero,
+      .faq-section {
+        grid-template-columns: 1fr;
+      }
+
+      .nav-links {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="nav-container">
+      <a href="#" class="brand">
+        <div class="brand-fish">🐟</div>
+        <div><span class="tag">[F]</span> JAIL×BREAKS</div>
+      </a>
+      <nav class="nav-links">
+        <a href="#catalog" class="active">VAULT</a>
+        <a href="#faq">RANKS</a>
+        <a href="#discord-invite" id="nav-discord">DISCORD</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <button class="btn-nav-login" id="top-login-btn">LOG IN</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div>
+        <div class="hero-badge">🌊 DEEP-SEA ARCHIVE • LEVEL 10+ CLEARANCE</div>
+        <h1>DIVE INTO THE <span class="accent">NEXT VAULT.</span></h1>
+        <p>Community-built configurations, guides, and tools. Verify your Discord rank to unlock restricted reef entries.</p>
+
+        <div class="stats-row">
+          <div class="stat-item">
+            <div class="num">8</div>
+            <div class="label">MODULES</div>
+          </div>
+          <div class="stat-item">
+            <div class="num">26</div>
+            <div class="label">ENTRIES</div>
+          </div>
+          <div class="stat-item">
+            <div class="num">LVL 10</div>
+            <div class="label"><span class="dot-live"></span> REQUIRED RANK</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="verify-box">
+        <div class="verify-header">🔒 VERIFIED MEMBERS ONLY</div>
+        <ol class="steps-list">
+          <li><span class="step-num">1</span><span>Join the [F] Jail×Breaks Discord</span></li>
+          <li><span class="step-num">2</span><span>Talk in chat or hang out in VC (un-deafened)</span></li>
+          <li><span class="step-num">3</span><span>Reach <strong>Level 10</strong></span></li>
+          <li><span class="step-num">4</span><span>Verify below to unlock all vault cards</span></li>
+        </ol>
+
+        <a href="#discord-invite" id="join-discord-btn" class="btn-primary">JOIN OUR DISCORD</a>
+        <button class="btn-secondary" id="verify-btn">VERIFY YOUR ACCOUNT ✓</button>
+
+        <div id="status-panel"></div>
+      </div>
+    </section>
+
+    <section class="catalog-section" id="catalog">
+      <div class="catalog-header">
+        <h2>Pick your module</h2>
+        <div class="filter-tabs">
+          <button class="filter-btn active" data-filter="all">ALL 8</button>
+          <button class="filter-btn" data-filter="chat">CHAT 4</button>
+          <button class="filter-btn" data-filter="coding">CODING 4</button>
+        </div>
+      </div>
+
+      <div class="cards-grid" id="cards-grid"></div>
+    </section>
+
+    <section class="faq-section" id="faq">
+      <div class="faq-left">
+        <h2>Good Questions.<br>Clear Answers.</h2>
+      </div>
+      <div class="faq-list">
+        <div class="faq-item">
+          <div class="faq-q">
+            <div><span class="num">01</span>How do I reach Level 10?</div>
+            <span>+</span>
+          </div>
+          <div class="faq-a">
+            Chat in text channels or join any voice channel. Note: if you are deafened in VC, the fish bot pauses your XP gain until you undeafen.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-q">
+            <div><span class="num">02</span>What are the milestone ranks?</div>
+            <span>+</span>
+          </div>
+          <div class="faq-a">
+            The bot automatically awards roles at Level 1, 5, 10, 15, 25, 40, 50, 70, and 100—and pings you when you level up.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-q">
+            <div><span class="num">03</span>Why do I need to verify with Discord?</div>
+            <span>+</span>
+          </div>
+          <div class="faq-a">
+            Verification checks your live server rank via our bot API and grants your Verified role automatically without exposing any tokens.
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // ==========================================
+    // 1. CONFIGURATION (SAFE FOR GITHUB PAGES)
+    // ==========================================
+    const CLIENT_ID = "YOUR_PUBLIC_CLIENT_ID";
+    const REDIRECT_URI = "https://fxshy.github.io/";
+    const BACKEND_API = "https://your-backend-server.com/verify";
+    const DISCORD_INVITE = "https://discord.gg/your-invite-code";
+
+    document.getElementById("join-discord-btn").href = DISCORD_INVITE;
+    document.getElementById("nav-discord").href = DISCORD_INVITE;
+
+    // ==========================================
+    // 2. VAULT MODULE DATA
+    // ==========================================
+    const modules = [
+      { id: "chatgpt", name: "ChatGPT", sub: "OPENAI • CHAT", cat: "chat", count: "2 ITEMS", icon: "◎" },
+      { id: "claude", name: "Claude", sub: "ANTHROPIC • CHAT", cat: "chat", count: "4 ITEMS", icon: "✳" },
+      { id: "gemini", name: "Gemini", sub: "GOOGLE • CHAT", cat: "chat", count: "3 ITEMS", icon: "✦" },
+      { id: "grok", name: "Grok", sub: "XAI • CHAT", cat: "chat", count: "1 ITEM", icon: "∅" },
+      { id: "deepseek", name: "DeepSeek", sub: "DEEPSEEK • CODING", cat: "coding", count: "3 ITEMS", icon: "◈" },
+      { id: "opencode", name: "OpenCode", sub: "OPEN SOURCE • CODING", cat: "coding", count: "10 ITEMS", icon: "▢" },
+      { id: "qoder", name: "Qoder", sub: "ALIBABA • CODING", cat: "coding", count: "1 ITEM", icon: "◉" },
+      { id: "reefcore", name: "ReefCore", sub: "[F] CUSTOM • CODING", cat: "coding", count: "2 ITEMS", icon: "🐟" }
+    ];
+
+    let isUnlocked = false;
+    let userLevel = 0;
+
+    function renderCards(filter = "all") {
+      const grid = document.getElementById("cards-grid");
+      grid.innerHTML = "";
+      modules
+        .filter(m => filter === "all" || m.cat === filter)
+        .forEach(m => {
+          const targetUrl = `https://fxshy.github.io/#${m.id}`;
+          const card = document.createElement("a");
+          card.className = `vault-card ${isUnlocked ? "" : "locked-card"}`;
+          card.href = targetUrl;
+
+          card.onclick = (e) => {
+            if (!isUnlocked) {
+              e.preventDefault();
+              const statusPanel = document.getElementById("status-panel");
+              statusPanel.className = "locked";
+              statusPanel.textContent = `You're level ${userLevel}. Level up by talking or being in the VC!`;
+              statusPanel.scrollIntoView({ behavior: "smooth", block: "center" });
+            }
+          };
+
+          card.innerHTML = `
+            <div class="card-top">
+              <div class="card-icon">${m.icon}</div>
+              <div class="card-pill ${isUnlocked ? "unlocked-pill" : ""}">
+                ${m.count} ${isUnlocked ? "🔓" : "🔒"}
+              </div>
+            </div>
+            <div>
+              <div class="card-title">${m.name}</div>
+              <div class="card-sub">${m.sub}</div>
+              <div class="card-action">
+                ${isUnlocked ? "OPEN VAULT →" : "REQUIRES LEVEL 10"}
+              </div>
+            </div>
+          `;
+          grid.appendChild(card);
+        });
+    }
+
+    renderCards();
+
+    // Filter button tabs
+    document.querySelectorAll(".filter-btn").forEach(btn => {
+      btn.onclick = () => {
+        document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        renderCards(btn.dataset.filter);
+      };
+    });
+
+    // FAQ accordion toggle
+    document.querySelectorAll(".faq-q").forEach(q => {
+      q.onclick = () => q.parentElement.classList.toggle("open");
+    });
+
+    // ==========================================
+    // 3. DISCORD OAUTH2 + LEVEL 10 GATE
+    // ==========================================
+    function startDiscordAuth() {
+      const oauthUrl = `https://discord.com/api/oauth2/authorize?client_id=${CLIENT_ID}&redirect_uri=${encodeURIComponent(REDIRECT_URI)}&response_type=code&scope=identify%20guilds.join`;
+      window.location.href = oauthUrl;
+    }
+
+    document.getElementById("verify-btn").onclick = startDiscordAuth;
+    document.getElementById("top-login-btn").onclick = startDiscordAuth;
+
+    const params = new URLSearchParams(window.location.search);
+    const code = params.get("code");
+    const statusPanel = document.getElementById("status-panel");
+
+    if (code) {
+      statusPanel.className = "unlocked";
+      statusPanel.textContent = "Checking your Discord level with the fish bot...";
+
+      fetch(BACKEND_API, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ code: code })
+      })
+      .then(res => res.json())
+      .then(data => {
+        if (data.error) {
+          statusPanel.className = "locked";
+          statusPanel.textContent = `Verification error: ${data.error}`;
+        } else if (data.level < 10) {
+          userLevel = data.level;
+          statusPanel.className = "locked";
+          statusPanel.textContent = `You're level ${data.level}. Level up by talking or being in the VC!`;
+          renderCards();
+        } else {
+          isUnlocked = true;
+          userLevel = data.level;
+          statusPanel.className = "unlocked";
+          statusPanel.textContent = `✅ Verified (Level ${data.level})! Click any module card below to open it.`;
+          document.getElementById("top-login-btn").textContent = `LVL ${data.level} ✓`;
+          renderCards();
+        }
+        window.history.replaceState({}, document.title, window.location.pathname);
+      })
+      .catch(() => {
+        statusPanel.className = "locked";
+        statusPanel.textContent = "Could not reach the bot backend. Make sure your Python server is running.";
+      });
+    }
+  </script>
+</body>
+</html>
